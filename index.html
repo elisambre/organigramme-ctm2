@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organigramme CTM - Version Avancée</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 2;
+        }
+
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6c757d;
+            font-size: 18px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            min-width: 120px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .service {
+            margin-bottom: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .service:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .service.hidden {
+            display: none;
+        }
+
+        /* Couleurs spécifiques par service */
+        .service.direction .service-header { background: linear-gradient(135deg, #2c3e50, #34495e); }
+        .service.bureau-etudes .service-header { background: linear-gradient(135deg, #17a2b8, #138496); }
+        .service.espaces-verts .service-header { background: linear-gradient(135deg, #27ae60, #229954); }
+        .service.proprete .service-header { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .service.automobile .service-header { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .service.logistique .service-header { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .service.batiments .service-header { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .service.amenagement .service-header { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        .service.securite .service-header { background: linear-gradient(135deg, #e67e22, #d35400); }
+
+        .service-header {
+            color: white;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .service-header:hover {
+            padding-left: 30px;
+        }
+
+        .service-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .collapse-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .service-content {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .service-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ecf0f1;
+            transition: all 0.3s ease;
+        }
+
+        tr {
+            transition: all 0.3s ease;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+            transform: scale(1.01);
+        }
+
+        .highlighted {
+            background: #fff3cd !important;
+            border-left: 4px solid #ffc107;
+        }
+
+        /* Styles des fonctions */
+        .directeur {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            font-weight: bold;
+        }
+
+        .chef-service {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            font-weight: bold;
+        }
+
+        .responsable {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            font-weight: bold;
+        }
+
+        .contremaître {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            font-style: italic;
+        }
+
+        .encadrement {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+            font-weight: bold;
+        }
+
+        .assistant {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            font-weight: bold;
+        }
+
+        .agent {
+            background: white;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+
+        .photo-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ddd, #bbb);
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .employee-photo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: inline-block;
+            margin-right: 10px;
+            vertical-align: middle;
+            border: 2px solid #ddd;
+        }
+
+        .legend {
+            background: #f8f9fa;
+            padding: 20px;
+            border-top: 1px solid #dee2e6;
+            text-align: center;
+        }
+
+        .legend-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .legend-items {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(52, 152, 219, 0.6);
+        }
+
+        /* === STYLES POUR LE MODE ÉDITION === */
+        .admin-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 100px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.6);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 10000;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideInModal 0.3s ease;
+        }
+
+        @keyframes slideInModal {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .close-modal {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: #c0392b;
+            transform: rotate(90deg);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .form-file {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px dashed #3498db;
+            border-radius: 10px;
+            background: #f8f9fa;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-file:hover {
+            background: #e9ecef;
+            border-color: #2980b9;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #3498db);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #229954, #27ae60);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c0392b, #e74c3c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: #3498db;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        .admin-controls {
+            background: #fff3cd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 2px solid #ffc107;
+            text-align: center;
+            display: none;
+        }
+
+        .admin-controls.show {
+            display: block;
+        }
+
+        .edit-row-btn, .delete-row-btn {
+            padding: 5px 10px;
+            margin: 2px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .edit-row-btn {
+            background: #f39c12;
+            color: white;
+        }
+
+        .delete-row-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .preview-photo {
+            max-width: 100px;
+            max-height: 100px;
+            border-radius: 50%;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .audio-controls {
+            margin-top: 10px;
+        }
+
+        .audio-preview {
+            width: 100%;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-box {
+                min-width: auto;
+                max-width: none;
+            }
+            
+            .stats {
+                gap: 15px;
+            }
+            
+            .stat-item {
+                min-width: 100px;
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 8px;
+            }
+
+            .admin-btn {
+                bottom: 100px;
+                right: 30px;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+                padding: 20px;
+            }
+        }
+
+        /* Styles d'impression */
+        @media print {
+            body {
+                background: white !important;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .controls,
+            .print-btn,
+            .admin-btn,
+            .admin-controls {
+                display: none !important;
+            }
+            
+            .service {
+                break-inside: avoid;
+                margin-bottom: 20px;
+            }
+            
+            .service-header {
+                background: #2c3e50 !important;
+                color: white !important;
+            }
+
+            .edit-row-btn,
+            .delete-row-btn {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- En-tête -->
+        <div class="header">
+            <h1>🏛️ CTM Services Techniques</h1>
+            <div class="subtitle">Organigramme Interactif -conçu et Mis à jour le 08/11/2025 Par Laurent Durand</div>
+        </div>
+
+        <!-- Contrôles d'administration -->
+        <div class="admin-controls" id="adminControls">
+            <h3>🔧 Mode Administration Activé</h3>
+            <button class="btn btn-success" onclick="showAddEmployeeModal()">➕ Ajouter un employé</button>
+            <button class="btn btn-primary" onclick="showPasswordModal()">🔐 Changer mot de passe</button>
+            <button class="btn btn-secondary" onclick="logoutAdmin()">🚪 Quitter mode admin</button>
+        </div>
+
+        <!-- Contrôles -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Rechercher une personne, fonction ou service...">
+                <span class="search-icon">🔍</span>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tous</button>
+                <button class="filter-btn" data-filter="directeur">Direction</button>
+                <button class="filter-btn" data-filter="chef-service">Chefs</button>
+                <button class="filter-btn" data-filter="responsable">Responsables</button>
+                <button class="filter-btn" data-filter="contremaître">Contremaîtres</button>
+                <button class="filter-btn" data-filter="agent">Agents</button>
+            </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalEmployees">0</div>
+                <div class="stat-label">Total Employés</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalServices">8</div>
+                <div class="stat-label">Services</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="totalManagers">0</div>
+                <div class="stat-label">Encadrement</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="visibleEmployees">0</div>
+                <div class="stat-label">Affichés</div>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- DIRECTION DES SERVICES TECHNIQUES -->
+            <div class="service direction" data-service="direction">
+                <div class="service-header" onclick="toggleService('direction')">
+                    <div>
+                        <span class="service-icon">👔</span>
+                        Direction des Services Techniques
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-direction">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="directeur" data-role="directeur">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Ramond Marine</td>
+                                <td>Directrice des Services Techniques</td>
+                                <td class="contact-info">📧 marine.ramond@mairiercm.fr | 📞 07.61.87.29.25 | 📞 Poste 4174</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="assistant" data-role="assistant">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Dell'Aira Radhika</td>
+                                <td>Assistante de Direction</td>
+                                <td class="contact-info">📧 radhika.dellaira@mairiercm.fr | 📞 04.92.10.47.52 | 📞 Poste 4152</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="assistant" data-role="assistant">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Ottana Cécilia</td>
+                                <td>Assistante Direction ST et Environnement</td>
+                                <td class="contact-info">📧 cecilia.ottana@mairiercm.fr | 📞 04.92.10.47.65 | 📞 Poste 4158</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Decroix Simonetta</td>
+                                <td>Accueil / Standard</td>
+                                <td class="contact-info">📧 simonetta.decroix@mairiercm.fr | 📞 04.92.10.47.50 | 📞  Poste 4150</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- BUREAU D'ÉTUDES -->
+            <div class="service bureau-etudes" data-service="bureau-etudes">
+                <div class="service-header" onclick="toggleService('bureau-etudes')">
+                    <div>
+                        <span class="service-icon">📐</span>
+                        Bureau d'Études
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-bureau-etudes">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="encadrement" data-role="encadrement">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Foiret Yoann</td>
+                                <td>Dessinateur Projeteur</td>
+                                <td class="contact-info">📧 yoann.foiret@mairiercm.fr | 📞 Poste 4168 | Bureau d'études</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Service Espaces Verts -->
+            <div class="service espaces-verts" data-service="espaces-verts">
+                <div class="service-header" onclick="toggleService('espaces-verts')">
+                    <div>
+                        <span class="service-icon">🌳</span>
+                        Service Espaces Verts
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-espaces-verts">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="chef-service" data-role="chef-service">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Vial Frédéric</td>
+                                <td>Chef de Service</td>
+                                <td class="contact-info">📧 frederiv.vial@mairiercm.fr | 📞 06.08.46.77.80 | 📞 Poste 4166 | 📞04.92.10.47.67 </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="contremaître" data-role="contremaître">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Lorenzi Joseph</td>
+                                <td>Contremaître</td>
+                                <td class="contact-info">📧 joseph.lorenzi@mairiercm.fr | 📞 06.85.91.79.69 | 📞Poste 4183 </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="contremaître" data-role="contremaître">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Di Pasqua Sabrina</td>
+                                <td>Contremaître</td>
+                                <td class="contact-info">📧 sabrina.dipasqua@mairiercm.fr | 📞 06.83.99.73.60</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Auda Laurent</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Belda Joaquim</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Bisko Sarah</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Charon Jean-Pierre</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Coll Jean-Christophe</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Jorquera Gil</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Lambert Aloys</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Mangin Stéphane</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Philippe Laure</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Van Went Christian</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Vautrin Alexandre</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Mougin Franck</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Blivet Kilian</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Rey Séverine</td><td>Agent Espaces Verts</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>CLEMENT Serge</td><td>Agent Espaces Verts - Gardien de parc</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>MARTY Christophe</td><td>Agent Espaces Verts - Gardien de Parc</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Service Propreté Urbaine -->
+            <div class="service proprete" data-service="proprete">
+                <div class="service-header" onclick="toggleService('proprete')">
+                    <div>
+                        <span class="service-icon">🧹</span>
+                        Service Propreté Urbaine
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-proprete">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="chef-service" data-role="chef-service">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Vial Frédéric</td>
+                                <td>Chef de Service</td>
+                                <td class="contact-info">📧 frederic.vial@mairiercm.fr | 📞 06.08.46.77.80 | 📞Poste 4166 | 📞04.92.10.47.67 </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="responsable" data-role="responsable">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Liserre Virgile</td>
+                                <td>Responsable Service PU</td>
+                                <td class="contact-info">📧 virgile.liserre@mairiercm.fr | 📞 06.32.85.66.58 | 📞 Poste 4172</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="contremaître" data-role="contremaître">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Rocha Grégory</td>
+                                <td>Contremaître</td>
+                                <td class="contact-info">📧 gregory.rocha@mairiercm.fr | </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Violi Toni</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Tognini Aline</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Zunino Christophe</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Stockley Ludovic</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Scalia Andrea</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Saintememe Yannick</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Rocha Joel</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Russanov Serhii</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Ricard Christophe</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Tripodi Giovani</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Rava Olivier</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Pauty Mickael</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Pauty Frédéric</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Montay Fabien</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Melluso Antonio</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Malingre Sebastien</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Lo Raso Francesco</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Lesbros Nicolas</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Jourdam Jeremy</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Gibaldi Angelo</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Gambera Gaetano</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Fotia Mickael</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Ferraro Maxime</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Emma Eric</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Dias Mota Nelson</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Chastrusse Fabrice</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Carneiro Martins José</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Bressel Virginie</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Waldof Dean</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Laurent Raymond</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Cutayar Soukhaina</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Camarda Antonino</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Amoroso Fulvio</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>REY Jean-Christophe</td><td>Agent Propreté</td><td class="contact-info"></td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Parc Automobile -->
+            <div class="service automobile" data-service="automobile">
+                <div class="service-header" onclick="toggleService('automobile')">
+                    <div>
+                        <span class="service-icon">🚗</span>
+                        Parc Automobile
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-automobile">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="responsable" data-role="responsable">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Maclard Laurent</td>
+                                <td>Responsable de Service</td>
+                                <td class="contact-info">📧 laurent.maclard@mairiercm.fr | 📞 06.85.96.49.35 | 📞 Poste 4159 | 📞04.92.10.47.59 </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Corbe Christophe</td>
+                                <td>Mécanicien Principal</td>
+                                <td class="contact-info">📧 christophe.corbe@mairiercm.fr | Atelier A</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Logistique et Événementiel -->
+            <div class="service logistique" data-service="logistique">
+                <div class="service-header" onclick="toggleService('logistique')">
+                    <div>
+                        <span class="service-icon">📦</span>
+                        Logistique et Événementiel
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-logistique">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="responsable" data-role="responsable">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Gara-Ali Sofiane</td>
+                                <td>Responsable de Service</td>
+                                <td class="contact-info">📧 sofiane.garaali@mairiercm.fr | 📞 06.72.21.25.06 | 📞Poste 4190  </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="responsable" data-role="responsable">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Vair Sébastien</td>
+                                <td>Responsable Adjoint du Service</td>
+                                <td class="contact-info">📧 sebastien.vair@mairiercm.fr | 📞 Poste 4196</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="encadrement" data-role="encadrement">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Bocabeille Aurelie</td>
+                                <td>Gestionnaire de Stock</td>
+                                <td class="contact-info">📧 aurelie.bocabeille@mairiercm.fr | 📞 04.92.10.69.63 |📞 Poste 4196</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="encadrement" data-role="encadrement">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Baidar Iman</td>
+                                <td>Gestionnaire de Stock</td>
+                                <td class="contact-info">📧 iman.baidar@mairiercm.fr | 📞 Poste 4193</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Belhouaichat Yanis</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Technique</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Henzel Honoré</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Technique</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Salerno Vincent</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Technique</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Stiquel Benjamin</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Technique</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bâtiments et Soutien Technique -->
+            <div class="service batiments" data-service="batiments">
+                <div class="service-header" onclick="toggleService('batiments')">
+                    <div>
+                        <span class="service-icon">🏗️</span>
+                        Bâtiments et Soutien Technique
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-batiments">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="chef-service" data-role="chef-service">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Farruggio Alfonso</td>
+                                <td>Chef de Service</td>
+                                <td class="contact-info">📧 alfonso.farruggio@mairiercm.fr | 📞 06.73.45.22.44 | 📞 Poste 4184</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="contremaître" data-role="contremaître">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>David Hervé</td>
+                                <td>Contremaître</td>
+                                <td class="contact-info">📧 herve.david@ctm.fr | 📞 06.85.96.81.36 | 📞 Poste 4189</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="encadrement" data-role="encadrement">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Farruggio Valérie</td>
+                                <td>Assistante Service BST</td>
+                                <td class="contact-info">📧 valerie.farruggio@mairiercm.fr | 📞 04.92.10.69.62 | 📞 Poste 4177</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Farruggio Andrea</td><td>Peintre</td><td class="contact-info">Atelier Peinture</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Ficara Stephane</td><td>Menuisier</td><td class="contact-info">Atelier Menuiserie</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Fremaux Luc</td><td>Gestionnaire Flux - Accès</td><td class="contact-info">Bureau Accès</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Gilet Frédéric</td><td>Peintre</td><td class="contact-info">Atelier Peinture</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Grandgeorge Stephane</td><td>Électricien</td><td class="contact-info">Atelier Électricité</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Henri Xavier</td><td>Peintre</td><td class="contact-info">Atelier Peinture</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Lafon Jerome</td><td>Menuisier</td><td class="contact-info">Atelier Menuiserie</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Leroy Gabrielle</td><td>Gestionnaire Maintenance</td><td class="contact-info">Bureau Maintenance</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Neegaard Trym</td><td>Plombier</td><td class="contact-info">Atelier Plomberie</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Pisano Giussepe</td><td>Maçon</td><td class="contact-info">Équipe Maçonnerie</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Savalli Franck</td><td>Factotum</td><td class="contact-info">Maintenance Générale</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Aménagement Urbain -->
+            <div class="service amenagement" data-service="amenagement">
+                <div class="service-header" onclick="toggleService('amenagement')">
+                    <div>
+                        <span class="service-icon">🏙️</span>
+                        Aménagement Urbain
+                    </div>
+                    <button class="collapse-btn">−</button>
+                </div>
+                <div class="service-content" id="content-amenagement">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Photo</th>
+                                <th>Nom</th>
+                                <th>Fonction</th>
+                                <th>Contact</th>
+                                <th class="admin-only" style="display: none;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="chef-service" data-role="chef-service">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Vincent Thierry</td>
+                                <td>Chef de Service</td>
+                                <td class="contact-info">📧 thierry.vincent@mairiercm.fr | 📞 06.32.36.19.65 | 📞 Poste 4180 | 📞 0492104769</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="responsable" data-role="responsable">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Devy Jean</td>
+                                <td>Chargé de Mission</td>
+                                <td class="contact-info">📧 jean.devy@mairiercm.fr | 📞 06.48.16.55.31 | 📞 Poste 4167 | 📞 06.59.13.88.29</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="contremaître" data-role="contremaître">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Da Silva Nuno</td>
+                                <td>Responsable de Régie Aménagement Urbain</td>
+                                <td class="contact-info">📧 nuno.dasilva@mairiercm.fr | 📞 </td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="encadrement" data-role="encadrement">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Ganelon Antony</td>
+                                <td>Adjoint au Chef - Contrôleur Travaux DT/DICT</td>
+                                <td class="contact-info">📧 anthony.ganelon@mairiercm.fr | 📞 06.08.46.51.23 | 📞 Poste 4157</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="encadrement" data-role="encadrement">
+                                <td><span class="photo-placeholder"></span></td>
+                                <td>Zunino Isabelle</td>
+                                <td>Assistante</td>
+                                <td class="contact-info">📧 isabelle.zunino@mairiercm.fr | 📞 04.92.10.47.68 | 📞 Poste 4170</td>
+                                <td class="admin-only" style="display: none;">
+                                    <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                                    <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                                </td>
+                            </tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Alessandro Ivan</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Benvenutti Ludovic</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Bernardo Jean-Marc</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Carbone Benjamin</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Leuzzi Pascal</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Marion Yann</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Meynard Pascal</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Pissarello Emmanuel</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Scarfone Max</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Sousa Fabio</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Trotti Nicolas</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Gilbert Emmanuel</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                            <tr class="agent" data-role="agent"><td><span class="photo-placeholder"></span></td><td>Durand Laurent</td><td>Agent Polyvalent</td><td class="contact-info">Équipe Polyvalente</td><td class="admin-only" style="display: none;"><button class="edit-row-btn" onclick="editEmployee(this)">✏️</button><button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Légende -->
+        <div class="legend">
+            <div class="legend-title">🎨 Légende des Couleurs</div>
+            <div class="legend-items">
+                <div class="legend-item directeur">
+                    <span>🔴</span> Directrice
+                </div>
+                <div class="legend-item chef-service">
+                    <span>🟡</span> Chef de Service
+                </div>
+                <div class="legend-item responsable">
+                    <span>🔵</span> Responsable
+                </div>
+                <div class="legend-item contremaître">
+                    <span>🟣</span> Contremaître
+                </div>
+                <div class="legend-item encadrement">
+                    <span>🌸</span> Encadrement
+                </div>
+                <div class="legend-item assistant">
+                    <span>🟢</span> Assistant
+                </div>
+                <div class="legend-item agent">
+                    <span>⬜</span> Agent
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Boutons d'action -->
+    <button class="print-btn" onclick="window.print()" title="Imprimer">🖨️</button>
+    <button class="admin-btn" onclick="showLoginModal()" title="Mode Administration">⚙️</button>
+
+    <!-- MODALS -->
+    
+    <!-- Modal de connexion -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">🔐 Connexion Administrateur</h3>
+                <button class="close-modal" onclick="closeModal('loginModal')">×</button>
+            </div>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Identifiant :</label>
+                    <input type="text" class="form-input" id="loginUsername" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mot de passe :</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">🔓 Se connecter</button>
+                </div>
+                <div class="forgot-password">
+                    <a href="#" onclick="showForgotPasswordModal()">Mot de passe oublié ?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal mot de passe oublié -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">🔑 Mot de passe oublié</h3>
+                <button class="close-modal" onclick="closeModal('forgotPasswordModal')">×</button>
+            </div>
+            <form onsubmit="handleForgotPassword(event)">
+                <div class="form-group">
+                    <label class="form-label">Question secrète : Quel est le nom de votre premier animal de compagnie ?</label>
+                    <input type="text" class="form-input" id="secretAnswer" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">✉️ Envoyer nouveau mot de passe</button>
+                    <button type="button" class="btn btn-secondary" onclick="showLoginModal()">↩️ Retour</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal changement mot de passe -->
+    <div class="modal" id="passwordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">🔐 Changer le mot de passe</h3>
+                <button class="close-modal" onclick="closeModal('passwordModal')">×</button>
+            </div>
+            <form onsubmit="handlePasswordChange(event)">
+                <div class="form-group">
+                    <label class="form-label">Ancien mot de passe :</label>
+                    <input type="password" class="form-input" id="oldPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nouveau mot de passe :</label>
+                    <input type="password" class="form-input" id="newPassword" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Confirmer le nouveau mot de passe :</label>
+                    <input type="password" class="form-input" id="confirmPassword" required>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">💾 Modifier</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('passwordModal')">❌ Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal ajout/modification employé -->
+    <div class="modal" id="employeeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="employeeModalTitle">👤 Ajouter un employé</h3>
+                <button class="close-modal" onclick="closeModal('employeeModal')">×</button>
+            </div>
+            <form onsubmit="handleEmployeeSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Nom complet :</label>
+                    <input type="text" class="form-input" id="employeeName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fonction :</label>
+                    <input type="text" class="form-input" id="employeeFunction" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Service :</label>
+                    <select class="form-select" id="employeeService" required>
+                        <option value="">Sélectionner un service</option>
+                        <option value="direction">Direction des Services Techniques</option>
+                        <option value="bureau-etudes">Bureau d'Études</option>
+                        <option value="espaces-verts">Service Espaces Verts</option>
+                        <option value="proprete">Service Propreté Urbaine</option>
+                        <option value="automobile">Parc Automobile</option>
+                        <option value="logistique">Logistique et Événementiel</option>
+                        <option value="batiments">Bâtiments et Soutien Technique</option>
+                        <option value="amenagement">Aménagement Urbain</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Rôle :</label>
+                    <select class="form-select" id="employeeRole" required>
+                        <option value="">Sélectionner un rôle</option>
+                        <option value="directeur">Directeur/Directrice</option>
+                        <option value="chef-service">Chef de Service</option>
+                        <option value="responsable">Responsable</option>
+                        <option value="contremaître">Contremaître</option>
+                        <option value="encadrement">Encadrement</option>
+                        <option value="assistant">Assistant(e)</option>
+                        <option value="agent">Agent</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Adresse e-mail :</label>
+                    <input type="email" class="form-input" id="employeeEmail">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Numéro de téléphone :</label>
+                    <input type="tel" class="form-input" id="employeePhone">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Poste :</label>
+                    <input type="text" class="form-input" id="employeeExt">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Photo de profil :</label>
+                    <input type="file" class="form-file" id="employeePhoto" accept="image/*" onchange="previewPhoto(this)">
+                    <img id="photoPreview" class="preview-photo" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Message vocal (optionnel) :</label>
+                    <input type="file" class="form-file" id="employeeAudio" accept="audio/*" onchange="previewAudio(this)">
+                    <div class="audio-controls">
+                        <button type="button" class="btn btn-secondary" onclick="startRecording()">🎤 Enregistrer</button>
+                        <button type="button" class="btn btn-danger" onclick="stopRecording()" style="display:none;" id="stopRecBtn">⏹️ Arrêter</button>
+                    </div>
+                    <audio id="audioPreview" class="audio-preview" controls></audio>
+                </div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">💾 Enregistrer</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('employeeModal')">❌ Annuler</button>
+                </div>
+                <input type="hidden" id="editingIndex" value="-1">
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let allEmployees = [];
+        let filteredEmployees = [];
+        let currentFilter = 'all';
+        let isAdminMode = false;
+        let editingEmployee = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        // Données d'authentification (en production, utilisez une vraie base de données)
+        const adminCredentials = {
+            username: 'admin',
+            password: 'ctm2025',
+            secretAnswer: 'felix'
+        };
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeData();
+            setupEventListeners();
+            updateStats();
+            loadStoredData();
+        });
+
+        // Initialisation des données
+        function initializeData() {
+            const rows = document.querySelectorAll('tbody tr');
+            allEmployees = Array.from(rows).map(row => ({
+                element: row,
+                name: row.cells[1].textContent.trim().toLowerCase(),
+                role: row.getAttribute('data-role'),
+                service: row.closest('.service').getAttribute('data-service'),
+                function: row.cells[2].textContent.trim().toLowerCase()
+            }));
+            filteredEmployees = [...allEmployees];
+        }
+
+        // Configuration des écouteurs d'événements
+        function setupEventListeners() {
+            // Recherche
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', handleSearch);
+
+            // Filtres
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', handleFilter);
+            });
+
+            // Fermeture des modals en cliquant à l'extérieur
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+        }
+
+        // === GESTION DE L'AUTHENTIFICATION ===
+
+        function showLoginModal() {
+            closeAllModals();
+            document.getElementById('loginModal').style.display = 'block';
+            document.getElementById('loginUsername').focus();
+        }
+
+        function showForgotPasswordModal() {
+            closeAllModals();
+            document.getElementById('forgotPasswordModal').style.display = 'block';
+        }
+
+        function showPasswordModal() {
+            closeAllModals();
+            document.getElementById('passwordModal').style.display = 'block';
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (username === adminCredentials.username && password === adminCredentials.password) {
+                isAdminMode = true;
+                enableAdminMode();
+                closeModal('loginModal');
+                alert('✅ Connexion réussie ! Mode administration activé.');
+            } else {
+                alert('❌ Identifiants incorrects !');
+            }
+
+            // Réinitialiser le formulaire
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+        }
+
+        function handleForgotPassword(event) {
+            event.preventDefault();
+            const answer = document.getElementById('secretAnswer').value.toLowerCase();
+
+            if (answer === adminCredentials.secretAnswer) {
+                alert('✅ Réponse correcte ! Votre mot de passe est : ' + adminCredentials.password);
+                showLoginModal();
+            } else {
+                alert('❌ Réponse incorrecte !');
+            }
+
+            document.getElementById('secretAnswer').value = '';
+        }
+
+        function handlePasswordChange(event) {
+            event.preventDefault();
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (oldPassword !== adminCredentials.password) {
+                alert('❌ Ancien mot de passe incorrect !');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                alert('❌ Les nouveaux mots de passe ne correspondent pas !');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                alert('❌ Le nouveau mot de passe doit contenir au moins 6 caractères !');
+                return;
+            }
+
+            adminCredentials.password = newPassword;
+            saveAdminCredentials();
+            closeModal('passwordModal');
+            alert('✅ Mot de passe modifié avec succès !');
+
+            // Réinitialiser le formulaire
+            document.getElementById('oldPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function logoutAdmin() {
+            isAdminMode = false;
+            disableAdminMode();
+            alert('🚪 Déconnexion réussie !');
+        }
+
+        // === GESTION DU MODE ADMINISTRATION ===
+
+        function enableAdminMode() {
+            document.getElementById('adminControls').classList.add('show');
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = 'table-cell';
+            });
+        }
+
+        function disableAdminMode() {
+            document.getElementById('adminControls').classList.remove('show');
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = 'none';
+            });
+        }
+
+        // === GESTION DES EMPLOYÉS ===
+
+        function showAddEmployeeModal() {
+            editingEmployee = null;
+            document.getElementById('employeeModalTitle').textContent = '👤 Ajouter un employé';
+            document.getElementById('editingIndex').value = '-1';
+            resetEmployeeForm();
+            document.getElementById('employeeModal').style.display = 'block';
+        }
+
+        function editEmployee(button) {
+            const row = button.closest('tr');
+            editingEmployee = row;
+            
+            document.getElementById('employeeModalTitle').textContent = '✏️ Modifier un employé';
+            
+            // Remplir le formulaire avec les données existantes
+            document.getElementById('employeeName').value = row.cells[1].textContent.trim();
+            document.getElementById('employeeFunction').value = row.cells[2].textContent.trim();
+            document.getElementById('employeeService').value = row.closest('.service').getAttribute('data-service');
+            document.getElementById('employeeRole').value = row.getAttribute('data-role');
+            
+            // Extraire les informations de contact
+            const contactInfo = row.cells[3].textContent;
+            const emailMatch = contactInfo.match(/📧\s*([^\s|]+)/);
+            const phoneMatch = contactInfo.match(/📞\s*([^\s|]+)/);
+            const postMatch = contactInfo.match(/Poste\s*(\d+)/);
+            
+            if (emailMatch) document.getElementById('employeeEmail').value = emailMatch[1];
+            if (phoneMatch) document.getElementById('employeePhone').value = phoneMatch[1];
+            if (postMatch) document.getElementById('employeeExt').value = postMatch[1];
+            
+            document.getElementById('employeeModal').style.display = 'block';
+        }
+
+        function deleteEmployee(button) {
+            if (confirm('⚠️ Êtes-vous sûr de vouloir supprimer cet employé ?')) {
+                const row = button.closest('tr');
+                row.remove();
+                initializeData();
+                updateStats();
+                saveEmployeeData();
+                alert('🗑️ Employé supprimé avec succès !');
+            }
+        }
+
+        function handleEmployeeSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('employeeName').value.trim();
+            const func = document.getElementById('employeeFunction').value.trim();
+            const service = document.getElementById('employeeService').value;
+            const role = document.getElementById('employeeRole').value;
+            const email = document.getElementById('employeeEmail').value.trim();
+            const phone = document.getElementById('employeePhone').value.trim();
+            const ext = document.getElementById('employeeExt').value.trim();
+            
+            // Construire les informations de contact
+            let contactInfo = '';
+            if (email) contactInfo += `📧 ${email} | `;
+            if (phone) contactInfo += `📞 ${phone} | `;
+            if (ext) contactInfo += `📞 Poste ${ext}`;
+            
+            // Gérer la photo
+            const photoInput = document.getElementById('employeePhoto');
+            let photoElement = '<span class="photo-placeholder"></span>';
+            
+            if (photoInput.files.length > 0) {
+                const file = photoInput.files[0];
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photoElement = `<img src="${e.target.result}" class="employee-photo" />`;
+                    completeEmployeeCreation();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                completeEmployeeCreation();
+            }
+            
+            function completeEmployeeCreation() {
+                if (editingEmployee) {
+                    // Modification
+                    editingEmployee.cells[0].innerHTML = photoElement;
+                    editingEmployee.cells[1].textContent = name;
+                    editingEmployee.cells[2].textContent = func;
+                    editingEmployee.cells[3].innerHTML = `<div class="contact-info">${contactInfo}</div>`;
+                    editingEmployee.className = role;
+                    editingEmployee.setAttribute('data-role', role);
+                    
+                    // Déplacer vers le bon service si nécessaire
+                    const currentService = editingEmployee.closest('.service').getAttribute('data-service');
+                    if (currentService !== service) {
+                        const targetService = document.querySelector(`.service[data-service="${service}"] tbody`);
+                        targetService.appendChild(editingEmployee);
+                    }
+                    
+                    alert('✅ Employé modifié avec succès !');
+                } else {
+                    // Ajout
+                    const targetService = document.querySelector(`.service[data-service="${service}"] tbody`);
+                    const newRow = document.createElement('tr');
+                    newRow.className = role;
+                    newRow.setAttribute('data-role', role);
+                    
+                    newRow.innerHTML = `
+                        <td>${photoElement}</td>
+                        <td>${name}</td>
+                        <td>${func}</td>
+                        <td class="contact-info">${contactInfo}</td>
+                        <td class="admin-only">
+                            <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+                            <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+                        </td>
+                    `;
+                    
+                    targetService.appendChild(newRow);
+                    alert('✅ Employé ajouté avec succès !');
+                }
+                
+                initializeData();
+                updateStats();
+                saveEmployeeData();
+                closeModal('employeeModal');
+            }
+        }
+
+        function resetEmployeeForm() {
+            document.getElementById('employeeName').value = '';
+            document.getElementById('employeeFunction').value = '';
+            document.getElementById('employeeService').value = '';
+            document.getElementById('employeeRole').value = '';
+            document.getElementById('employeeEmail').value = '';
+            document.getElementById('employeePhone').value = '';
+            document.getElementById('employeeExt').value = '';
+            document.getElementById('employeePhoto').value = '';
+            document.getElementById('employeeAudio').value = '';
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('audioPreview').style.display = 'none';
+        }
+
+        // === GESTION DES FICHIERS ===
+
+        function previewPhoto(input) {
+            const file = input.files[0];
+            const preview = document.getElementById('photoPreview');
+            
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        function previewAudio(input) {
+            const file = input.files[0];
+            const preview = document.getElementById('audioPreview');
+            
+            if (file) {
+                const url = URL.createObjectURL(file);
+                preview.src = url;
+                preview.style.display = 'block';
+            } else {
+                preview.style.display = 'none';
+            }
+        }
+
+        // === ENREGISTREMENT AUDIO ===
+
+        function startRecording() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(stream => {
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+                        
+                        mediaRecorder.ondataavailable = function(event) {
+                            audioChunks.push(event.data);
+                        };
+                        
+                        mediaRecorder.onstop = function() {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            const audioUrl = URL.createObjectURL(audioBlob);
+                            const preview = document.getElementById('audioPreview');
+                            preview.src = audioUrl;
+                            preview.style.display = 'block';
+                            
+                            // Créer un fichier pour l'input
+                            const file = new File([audioBlob], 'enregistrement.wav', { type: 'audio/wav' });
+                            const dt = new DataTransfer();
+                            dt.items.add(file);
+                            document.getElementById('employeeAudio').files = dt.files;
+                            
+                            stream.getTracks().forEach(track => track.stop());
+                        };
+                        
+                        mediaRecorder.start();
+                        document.querySelector('button[onclick="startRecording()"]').style.display = 'none';
+                        document.getElementById('stopRecBtn').style.display = 'inline-block';
+                    })
+                    .catch(err => {
+                        alert('❌ Erreur d\'accès au microphone : ' + err.message);
+                    });
+            } else {
+                alert('❌ L\'enregistrement audio n\'est pas supporté par votre navigateur');
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+                document.querySelector('button[onclick="startRecording()"]').style.display = 'inline-block';
+                document.getElementById('stopRecBtn').style.display = 'none';
+            }
+        }
+
+        // === GESTION DES MODALS ===
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // === SAUVEGARDE ET CHARGEMENT ===
+
+        function saveEmployeeData() {
+            // En production, sauvegarder dans une base de données
+            localStorage.setItem('ctm-employees', document.querySelector('.content').innerHTML);
+        }
+
+        function loadStoredData() {
+            const stored = localStorage.getItem('ctm-employees');
+            if (stored) {
+                // En production, charger depuis une base de données
+                // document.querySelector('.content').innerHTML = stored;
+                // initializeData();
+                // updateStats();
+            }
+        }
+
+        function saveAdminCredentials() {
+            // En production, sauvegarder de manière sécurisée
+            localStorage.setItem('ctm-admin-password', adminCredentials.password);
+        }
+
+        // === FONCTIONS EXISTANTES (inchangées) ===
+
+        // Gestion de la recherche
+        function handleSearch(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            
+            filteredEmployees = allEmployees.filter(employee => {
+                const matchesSearch = searchTerm === '' || 
+                    employee.name.includes(searchTerm) ||
+                    employee.function.includes(searchTerm) ||
+                    employee.service.includes(searchTerm);
+                
+                const matchesFilter = currentFilter === 'all' || employee.role === currentFilter;
+                
+                return matchesSearch && matchesFilter;
+            });
+
+            updateDisplay();
+            updateStats();
+        }
+
+        // Gestion des filtres
+        function handleFilter(e) {
+            // Mise à jour de l'interface des boutons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            e.target.classList.add('active');
+
+            currentFilter = e.target.getAttribute('data-filter');
+            
+            // Application du filtre
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            
+            filteredEmployees = allEmployees.filter(employee => {
+                const matchesSearch = searchTerm === '' || 
+                    employee.name.includes(searchTerm) ||
+                    employee.function.includes(searchTerm) ||
+                    employee.service.includes(searchTerm);
+                
+                const matchesFilter = currentFilter === 'all' || employee.role === currentFilter;
+                
+                return matchesSearch && matchesFilter;
+            });
+
+            updateDisplay();
+            updateStats();
+        }
+
+        // Mise à jour de l'affichage
+        function updateDisplay() {
+            // Masquer toutes les lignes
+            allEmployees.forEach(employee => {
+                employee.element.style.display = 'none';
+                employee.element.classList.remove('highlighted');
+            });
+
+            // Afficher les lignes filtrées
+            filteredEmployees.forEach(employee => {
+                employee.element.style.display = '';
+                
+                // Surligner si recherche active
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+                if (searchTerm && (
+                    employee.name.includes(searchTerm) ||
+                    employee.function.includes(searchTerm)
+                )) {
+                    employee.element.classList.add('highlighted');
+                }
+            });
+
+            // Gestion des services vides
+            document.querySelectorAll('.service').forEach(service => {
+                const visibleRows = service.querySelectorAll('tbody tr[style*="display: none"]');
+                const totalRows = service.querySelectorAll('tbody tr');
+                
+                if (visibleRows.length === totalRows.length) {
+                    service.classList.add('hidden');
+                } else {
+                    service.classList.remove('hidden');
+                }
+            });
+        }
+
+        // Mise à jour des statistiques
+        function updateStats() {
+            const totalEmployees = allEmployees.length;
+            const visibleEmployees = filteredEmployees.length;
+            const managers = allEmployees.filter(emp => 
+                emp.role === 'directeur' ||
+                emp.role === 'chef-service' || 
+                emp.role === 'responsable' || 
+                emp.role === 'contremaître' || 
+                emp.role === 'encadrement' ||
+                emp.role === 'assistant'
+            ).length;
+
+            document.getElementById('totalEmployees').textContent = totalEmployees;
+            document.getElementById('visibleEmployees').textContent = visibleEmployees;
+            document.getElementById('totalManagers').textContent = managers;
+        }
+
+        // Fonction pour plier/déplier les services
+        function toggleService(serviceId) {
+            const content = document.getElementById(`content-${serviceId}`);
+            const button = content.previousElementSibling.querySelector('.collapse-btn');
+            
+            if (content.classList.contains('collapsed')) {
+                content.classList.remove('collapsed');
+                content.style.maxHeight = content.scrollHeight + 'px';
+                button.textContent = '−';
+            } else {
+                content.classList.add('collapsed');
+                content.style.maxHeight = '0';
+                button.textContent = '+';
+            }
+        }
+
+        // Animation de chargement
+        window.addEventListener('load', function() {
+            const services = document.querySelectorAll('.service');
+            services.forEach((service, index) => {
+                setTimeout(() => {
+                    service.style.opacity = '1';
+                    service.style.transform = 'translateX(0)';
+                }, index * 200);
+            });
+        });
+
+        // Raccourcis clavier
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.key === 'f') {
+                e.preventDefault();
+                document.getElementById('searchInput').focus();
+            }
+            
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                window.print();
+            }
+
+            if (e.key === 'Escape') {
+                closeAllModals();
+            }
+        });
+    </script>
+
+
+
+</script>
+
+
+<script>
+  // Sauvegarde et chargement automatique via localStorage
+  const STORAGE_KEY = "ctm_employes_persistents";
+
+  function sauvegarderEmployes() {
+    const lignes = document.querySelectorAll("tbody tr");
+    const donnees = Array.from(lignes).map(tr => {
+      const cols = tr.querySelectorAll("td");
+      return {
+        nom: cols[1]?.innerText || "",
+        fonction: cols[2]?.innerText || "",
+        contact: cols[3]?.innerText || "",
+        role: tr.dataset.role || "",
+        service: tr.closest('.service')?.dataset.service || ""
+      };
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(donnees));
+  }
+
+  function chargerEmployes() {
+    const sauvegardes = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!sauvegardes.length) return;
+
+    document.querySelectorAll("tbody").forEach(tbody => tbody.innerHTML = "");
+
+    sauvegardes.forEach(emp => {
+      const tbody = document.querySelector(`.service[data-service='${emp.service}'] tbody`);
+      if (tbody) {
+        const tr = document.createElement("tr");
+        tr.className = emp.role || "agent";
+        tr.dataset.role = emp.role || "agent";
+        tr.innerHTML = `
+          <td><span class="photo-placeholder"></span></td>
+          <td>${emp.nom}</td>
+          <td>${emp.fonction}</td>
+          <td class="contact-info">${emp.contact}</td>
+          <td class="admin-only" style="display: none;">
+            <button class="edit-row-btn" onclick="editEmployee(this)">✏️</button>
+            <button class="delete-row-btn" onclick="deleteEmployee(this)">🗑️</button>
+          </td>`;
+        tbody.appendChild(tr);
+      }
+    });
+  }
+
+  // Sauvegarde après modification (ex : suppression)
+  function deleteEmployee(button) {
+    const row = button.closest("tr");
+    row.remove();
+    sauvegarderEmployes();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    chargerEmployes();
+    document.querySelectorAll(".delete-row-btn").forEach(btn =>
+      btn.addEventListener("click", () => setTimeout(sauvegarderEmployes, 100))
+    );
+  });
+</script>
+</body>
+
+</html>
